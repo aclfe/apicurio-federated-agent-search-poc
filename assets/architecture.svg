@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif">
+  <rect x="0" y="0" width="980" height="520" fill="#ffffff"/>
+  <text x="28" y="40" font-size="20" font-weight="700" fill="#1f2328">Federated AI Agent Search - request flow</text>
+  <text x="28" y="62" font-size="13" fill="#57606a">One POST fans out to the local registry plus every enabled peer, in parallel, under one deadline.</text>
+
+  <!-- Caller -->
+  <rect x="28" y="210" width="150" height="90" rx="10" fill="#f6f8fa" stroke="#d0d7de"/>
+  <text x="103" y="245" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">Caller</text>
+  <text x="103" y="266" font-size="11" fill="#57606a" text-anchor="middle">POST /apis/registry/v3</text>
+  <text x="103" y="281" font-size="11" fill="#57606a" text-anchor="middle">/search/federated</text>
+
+  <path d="M178 255 L214 255" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Coordinator -->
+  <rect x="216" y="90" width="360" height="360" rx="12" fill="#eef4ff" stroke="#4c6ef5"/>
+  <text x="396" y="118" font-size="14" font-weight="700" fill="#2f3ea8" text-anchor="middle">Federated Search Coordinator</text>
+
+  <rect x="240" y="134" width="312" height="52" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="256" y="156" font-size="12.5" font-weight="700" fill="#1f2328">1 · Visibility policy</text>
+  <text x="256" y="174" font-size="11" fill="#57606a">public-only (default) or token-passthrough</text>
+
+  <rect x="240" y="196" width="312" height="52" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="256" y="218" font-size="12.5" font-weight="700" fill="#1f2328">2 · Capability negotiator</text>
+  <text x="256" y="236" font-size="11" fill="#57606a">reads each peer's Agent Card extension</text>
+
+  <rect x="240" y="258" width="312" height="66" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="256" y="280" font-size="12.5" font-weight="700" fill="#1f2328">3 · Parallel fan-out</text>
+  <text x="256" y="298" font-size="11" fill="#57606a">per-peer timeout · per-peer circuit breaker</text>
+  <text x="256" y="314" font-size="11" fill="#57606a">global deadline · partial results</text>
+
+  <rect x="240" y="334" width="312" height="52" rx="8" fill="#ffffff" stroke="#c7d2fe"/>
+  <text x="256" y="356" font-size="12.5" font-weight="700" fill="#1f2328">4 · Result merger</text>
+  <text x="256" y="374" font-size="11" fill="#57606a">de-duplicate by A2A URL · precedence</text>
+
+  <!-- fan-out arrows to sources -->
+  <path d="M576 210 L636 150" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M576 250 L636 250" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M576 290 L636 350" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M576 300 L636 450" stroke="#57606a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Sources -->
+  <rect x="640" y="120" width="312" height="60" rx="8" fill="#e6f4ea" stroke="#2da44e"/>
+  <text x="656" y="143" font-size="12.5" font-weight="700" fill="#1a7f37">Local registry search · OK</text>
+  <text x="656" y="163" font-size="11" fill="#57606a">WellKnownResourceImpl.searchAgentsAdvanced</text>
+
+  <rect x="640" y="220" width="312" height="60" rx="8" fill="#e6f4ea" stroke="#2da44e"/>
+  <text x="656" y="243" font-size="12.5" font-weight="700" fill="#1a7f37">Peer A (Elasticsearch) · OK</text>
+  <text x="656" y="263" font-size="11" fill="#57606a">POST /.well-known/agents/search (server-side)</text>
+
+  <rect x="640" y="320" width="312" height="60" rx="8" fill="#fff4e5" stroke="#bf8700"/>
+  <text x="656" y="343" font-size="12.5" font-weight="700" fill="#9a6700">Peer B (SQL) · DEGRADED</text>
+  <text x="656" y="363" font-size="11" fill="#57606a">GET /.well-known/agents/public + local filter</text>
+
+  <rect x="640" y="420" width="312" height="60" rx="8" fill="#fdecea" stroke="#cf222e"/>
+  <text x="656" y="443" font-size="12.5" font-weight="700" fill="#a40e26">Peer C · UNREACHABLE</text>
+  <text x="656" y="463" font-size="11" fill="#57606a">connection refused → reported, not fatal</text>
+
+  <text x="28" y="500" font-size="11.5" fill="#57606a">Response: merged AgentSearchResults (count + agents) plus a per-source status block. Always HTTP 200 with whatever answered before the deadline.</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+</svg>

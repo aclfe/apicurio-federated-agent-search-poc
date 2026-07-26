@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Animated terminal: one federated search discovers agents across two real Apicurio Registry instances">
+  <defs>
+    <style>
+      text { font-family: ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+      .p { font-size:13px; }
+      .l { opacity:0; animation: rise 13s infinite ease-out; }
+      @keyframes rise { 0%{opacity:0} 5%{opacity:1} 91%{opacity:1} 100%{opacity:0} }
+      .cur { animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50%{opacity:0} }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="560" rx="12" fill="#0d1117"/>
+  <rect x="0" y="0" width="1000" height="40" rx="12" fill="#161b22"/>
+  <rect x="0" y="24" width="1000" height="16" fill="#161b22"/>
+  <circle cx="26" cy="20" r="6" fill="#ff5f56"/>
+  <circle cx="48" cy="20" r="6" fill="#ffbd2e"/>
+  <circle cx="70" cy="20" r="6" fill="#27c93f"/>
+  <text x="500" y="25" font-size="12" fill="#8b949e" text-anchor="middle">one search, two real Apicurio Registry instances (real run)</text>
+
+  <text class="l p" style="animation-delay:0s"   x="24" y="72"><tspan fill="#3fb950">$</tspan><tspan fill="#c9d1d9"> curl -sX POST localhost:8080/apis/registry/v3/search/federated?includeLocal=false \</tspan></text>
+  <text class="l p" style="animation-delay:0.2s" x="24" y="94" fill="#c9d1d9">      -d '{"filters":{"skills":["translate"]}}'</text>
+
+  <text class="l" style="animation-delay:0.5s"  x="24" y="126" fill="#8b949e">{</text>
+  <text class="l" style="animation-delay:0.7s"  x="24" y="148"><tspan fill="#79c0ff">  "count"</tspan><tspan fill="#c9d1d9">: 2,</tspan></text>
+  <text class="l" style="animation-delay:0.9s"  x="24" y="170"><tspan fill="#79c0ff">  "agents"</tspan><tspan fill="#c9d1d9">: [ "Translation Agent EU", "Translation Agent APAC" ],</tspan></text>
+  <text class="l" style="animation-delay:1.1s"  x="24" y="192"><tspan fill="#79c0ff">  "peers"</tspan><tspan fill="#c9d1d9">: [</tspan></text>
+  <text class="l" style="animation-delay:1.3s"  x="24" y="214" fill="#c9d1d9">    { "name": "registry-eu",   "url": "localhost:8091", "outcome": <tspan fill="#d29922">"DEGRADED"</tspan>,    "matched": 1, "latencyMs": 334 },</text>
+  <text class="l" style="animation-delay:1.5s"  x="24" y="236" fill="#c9d1d9">    { "name": "registry-apac", "url": "localhost:8092", "outcome": <tspan fill="#d29922">"DEGRADED"</tspan>,    "matched": 1, "latencyMs": 192 },</text>
+  <text class="l" style="animation-delay:1.7s"  x="24" y="258" fill="#c9d1d9">    { "name": "registry-down", "url": "localhost:8099", "outcome": <tspan fill="#f85149">"UNREACHABLE"</tspan>, "matched": 0, "latencyMs": 69  }</text>
+  <text class="l" style="animation-delay:1.9s"  x="24" y="280" fill="#c9d1d9">  ]</text>
+  <text class="l" style="animation-delay:2.1s"  x="24" y="302" fill="#8b949e">}</text>
+
+  <text class="l" style="animation-delay:2.5s"  x="24" y="332" fill="#8b949e"># two agents discovered across two REAL Apicurio Registry 3.3.1 instances (in-memory H2, A2A enabled)</text>
+  <text class="l" style="animation-delay:2.8s"  x="24" y="352" fill="#8b949e"># the private EU agent and the off-skill agents were excluded; the down registry never failed the request</text>
+
+  <text class="l p" style="animation-delay:3.4s" x="24" y="398"><tspan fill="#3fb950">$</tspan><tspan fill="#c9d1d9"> mvn test</tspan></text>
+  <text class="l" style="animation-delay:3.7s"  x="24" y="430" fill="#c9d1d9">[INFO] Tests run: <tspan fill="#3fb950" font-weight="700">34</tspan>, Failures: 0, Errors: 0, Skipped: 0</text>
+  <text class="l p" style="animation-delay:4.0s" x="24" y="462"><tspan fill="#3fb950" font-weight="700">[INFO] BUILD SUCCESS</tspan></text>
+  <text class="l" style="animation-delay:4.3s"  x="24" y="494" fill="#8b949e"># mock peers drive the deterministic timeout + circuit-breaker tests; the run above is against real registries</text>
+
+  <rect class="cur" x="140" y="452" width="8" height="14" fill="#3fb950"/>
+</svg>

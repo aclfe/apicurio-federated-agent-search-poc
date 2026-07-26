@@ -1,0 +1,39 @@
+# Live demo topology: two REAL Apicurio Registry instances (in-memory H2, A2A enabled) plus the
+# PostgreSQL that backs the federation coordinator's peer store. The coordinator itself is built
+# from this repo and run by demo/run-live-demo.sh, so it can federate over the registries' real
+# /.well-known/agents endpoints.
+services:
+  coordinator-db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: registry
+      POSTGRES_USER: registry
+      POSTGRES_PASSWORD: registry
+    ports:
+      - "5432:5432"
+
+  registry-eu:
+    image: quay.io/apicurio/apicurio-registry:latest-snapshot
+    environment:
+      APICURIO_STORAGE_KIND: "sql"
+      APICURIO_STORAGE_SQL_KIND: "h2"
+      APICURIO_A2A_ENABLED: "true"
+      APICURIO_FEATURES_EXPERIMENTAL_ENABLED: "true"
+      APICURIO_A2A_AGENT_NAME: "Registry EU"
+      QUARKUS_HTTP_CORS: "true"
+      QUARKUS_HTTP_CORS_ORIGINS: "*"
+    ports:
+      - "8091:8080"
+
+  registry-apac:
+    image: quay.io/apicurio/apicurio-registry:latest-snapshot
+    environment:
+      APICURIO_STORAGE_KIND: "sql"
+      APICURIO_STORAGE_SQL_KIND: "h2"
+      APICURIO_A2A_ENABLED: "true"
+      APICURIO_FEATURES_EXPERIMENTAL_ENABLED: "true"
+      APICURIO_A2A_AGENT_NAME: "Registry APAC"
+      QUARKUS_HTTP_CORS: "true"
+      QUARKUS_HTTP_CORS_ORIGINS: "*"
+    ports:
+      - "8092:8080"
